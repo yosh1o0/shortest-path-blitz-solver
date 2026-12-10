@@ -15,6 +15,8 @@ and a run stops as soon as every target for that source is settled."""
 import sys
 from heapq import heappush, heappop
 
+INF = 1 << 62  # larger than any reachable total weight
+
 
 def dijkstra(adj, src, targets):
     dist = {src: 0}
@@ -32,7 +34,7 @@ def dijkstra(adj, src, targets):
                 break
         for v, w in adj[u]:
             nd = d + w
-            if nd < dist.get(v, 1 << 62):
+            if nd < dist.get(v, INF):
                 dist[v] = nd
                 heappush(heap, (nd, v))
     return found
